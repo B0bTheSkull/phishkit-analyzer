@@ -1,0 +1,48 @@
+"""Brand list used for typosquatting / impersonation detection.
+
+This is a curated list of the most-impersonated brands in real phishing
+campaigns based on quarterly APWG reports. Add to it as needed.
+"""
+
+BRANDS = [
+    "amazon",
+    "apple",
+    "facebook",
+    "google",
+    "microsoft",
+    "netflix",
+    "paypal",
+    "instagram",
+    "linkedin",
+    "twitter",
+    "github",
+    "dropbox",
+    "adobe",
+    "ebay",
+    "walmart",
+    "costco",
+    "ups",
+    "fedex",
+    "dhl",
+    "usps",
+    "irs",
+    "hmrc",
+    "wellsfargo",
+    "chase",
+    "bankofamerica",
+    "citibank",
+    "americanexpress",
+    "discord",
+    "steam",
+    "twitch",
+    "epicgames",
+    "binance",
+    "coinbase",
+    "metamask",
+    "office365",
+    "outlook",
+    "onedrive",
+    "sharepoint",
+    "docusign",
+    "zoom",
+]

