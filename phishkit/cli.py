@@ -8,6 +8,7 @@ from pathlib import Path
 
 from phishkit import __version__
 from phishkit.analyzer import analyze_html
+from phishkit.safe_fetch import UnsafeURLError, validate_url
 from phishkit.whois_lookup import lookup as whois_lookup
 
 
@@ -22,6 +23,12 @@ def _read_input(args: argparse.Namespace) -> tuple[str, str, str | None]:
             )
             sys.exit(2)
         import requests  # imported lazily to avoid a hard runtime dep on requests for file mode
+
+        try:
+            validate_url(args.url)
+        except UnsafeURLError as e:
+            print(f"error: refusing to fetch unsafe URL: {e}", file=sys.stderr)
+            sys.exit(2)
 
         try:
             r = requests.get(args.url, timeout=10, allow_redirects=False)
